@@ -1,0 +1,46 @@
+<!-- app/services/templates/sco.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>SCO - Deal {{ deal.id }}</title>
+  <link rel="stylesheet" href="_styles.css" />
+</head>
+<body>
+  <div class="watermark">TEMPLATE — Not Legal Advice</div>
+
+  <div class="disclaimer">
+    *** TEMPLATE — NOT LEGAL ADVICE — CONSULT A LICENSED ATTORNEY ***
+  </div>
+
+  <h1>Soft Corporate Offer (SCO)</h1>
+  <p class="meta">
+    Deal ID: {{ deal.id }} | Date: {{ now.strftime("%Y-%m-%d") }} | Country: {{ deal.country }} | Province/State: {{ deal.province_state or "-" }}
+  </p>
+
+  <div class="section-title">Offer Details</div>
+  <table>
+    <tr><th>Seller</th><td>{{ seller.name }} ({{ seller.email }})</td></tr>
+    <tr><th>Goods/Service</th><td>{{ deal.title }}</td></tr>
+    <tr><th>Description</th><td>{{ deal.description or "-" }}</td></tr>
+    <tr><th>Indicative Price</th><td>
+      {% if recommended.price is not none %}
+        {{ recommended.price }} {{ deal.currency }}
+      {% else %}
+        TBD
+      {% endif %}
+    </td></tr>
+    <tr><th>Range</th><td>
+      {% if recommended.low is not none and recommended.high is not none %}
+        {{ recommended.low }} - {{ recommended.high }} {{ deal.currency }}
+      {% else %}
+        TBD
+      {% endif %}
+    </td></tr>
+  </table>
+
+  <p>
+    This SCO is indicative and subject to contract, inspection, and compliance checks. Parties must consult qualified legal counsel to adapt and execute binding documents in the appropriate jurisdiction. {{ legal.jurisdiction_note }}
+  </p>
+</body>
+</html>

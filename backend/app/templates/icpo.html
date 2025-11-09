@@ -1,0 +1,51 @@
+<!-- app/services/templates/icpo.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>ICPO - Deal {{ deal.id }}</title>
+  <link rel="stylesheet" href="_styles.css" />
+</head>
+<body>
+  <div class="watermark">TEMPLATE — Not Legal Advice</div>
+
+  <div class="disclaimer">
+    *** TEMPLATE — NOT LEGAL ADVICE — CONSULT A LICENSED ATTORNEY ***
+  </div>
+
+  <h1>Irrevocable Corporate Purchase Order (ICPO)</h1>
+  <p class="meta">
+    Deal ID: {{ deal.id }} | Date: {{ now.strftime("%Y-%m-%d") }} | Country: {{ deal.country }} | Province/State: {{ deal.province_state or "-" }}
+  </p>
+
+  <div class="section-title">Parties</div>
+  <table>
+    <tr><th>Buyer</th><td>{{ buyer.name }} ({{ buyer.email }})</td></tr>
+    <tr><th>Seller</th><td>{{ seller.name }} ({{ seller.email }})</td></tr>
+  </table>
+
+  <div class="section-title">Deal Summary</div>
+  <table>
+    <tr><th>Title</th><td>{{ deal.title }}</td></tr>
+    <tr><th>Description</th><td>{{ deal.description or "-" }}</td></tr>
+    <tr><th>Trade Type</th><td>{{ deal.trade_type or "-" }}</td></tr>
+    <tr><th>Currency</th><td>{{ deal.currency }}</td></tr>
+    <tr><th>Recommended Price</th><td>{{ recommended.price if recommended.price is not none else "-" }}</td></tr>
+    <tr><th>Recommended Range</th><td>
+      {% if recommended.low is not none and recommended.high is not none %}
+        {{ recommended.low }} - {{ recommended.high }}
+      {% else %}-{% endif %}
+    </td></tr>
+    <tr><th>Commission</th><td>{{ (commission.percent * 100) | round(2) }}% ({{ commission.amount if commission.amount is not none else "TBD" }} {{ commission.currency }})</td></tr>
+  </table>
+
+  <div class="section-title">Terms</div>
+  <p>
+    This ICPO is issued by the Buyer expressing intent to purchase the goods described under the stated terms, subject to final contract and legal review. It is a template only and must be reviewed for compliance with applicable laws in the relevant jurisdiction. {{ legal.jurisdiction_note }}
+  </p>
+
+  <div class="section-title">Signatures (Mock)</div>
+  <p>Buyer Authorized Signatory: ____________________________ Date: ____________</p>
+  <p>Seller Authorized Signatory: ____________________________ Date: ____________</p>
+</body>
+</html>

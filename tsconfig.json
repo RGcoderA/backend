@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "types": ["vite/client"]
+  },
+  "include": [
+    "frontend/src/**/*",
+    "frontend/env.d.ts",
+    "frontend/vite-env.d.ts"
+  ]
+}

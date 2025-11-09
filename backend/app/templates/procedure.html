@@ -1,0 +1,30 @@
+<!-- app/services/templates/procedure.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Procedure - Deal {{ deal.id }}</title>
+  <link rel="stylesheet" href="_styles.css" />
+</head>
+<body>
+  <div class="watermark">TEMPLATE — Not Legal Advice</div>
+
+  <div class="disclaimer">
+    *** TEMPLATE — NOT LEGAL ADVICE — CONSULT A LICENSED ATTORNEY ***
+  </div>
+
+  <h1>Transaction Procedure</h1>
+  <p class="meta">
+    Deal ID: {{ deal.id }} | Date: {{ now.strftime("%Y-%m-%d") }} | Country: {{ deal.country }} | Province/State: {{ deal.province_state or "-" }}
+  </p>
+
+  <div class="section-title">Procedure Steps (Template)</div>
+  <ol>
+    <li>Parties exchange KYC and company documents; legal counsel reviews compliance requirements.</li>
+    <li>Buyer issues ICPO; Seller issues SCO; parties confirm product specs and logistics windows.</li>
+    <li>Escrow arrangements or payment terms are agreed; funds flow simulated for MVP.</li>
+    <li>Inspection and shipment scheduling steps are recorded; amendments documented if needed.</li>
+    <li>Final contract executed via approved e-sign provider (optional integration).</li>
+  </ol>
+</body>
+</html>
